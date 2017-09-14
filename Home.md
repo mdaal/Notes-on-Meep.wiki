@@ -31,15 +31,15 @@ Packages will need to be installed to build meep. DO NOT INSTALL GUILE FROM  BRE
     brew install automake
     brew install autoconf
 
-Other packages to install (or make sure are installed) as listed by [Meep discussions] cited above are:
+Other packages to install (or make sure are installed) as listed by [Meep-discuss] cited above are:
 
-    brew install libunistring
-    brew install pkg-config
-    brew install libffi
-    brew install bdw-gc
-    brew install readline
+  `  brew install libunistring`
+    `brew install pkg-config`
+    `brew install libffi`
+    `brew install bdw-gc`
+    `brew install readline`
 
-Once these are installed, we can move onto the Guile installation. The reason Guile should not be installed from Homebrew is because some programs that meep uses are only compatible with Guile version 2.0.11 and lower (Homebrew installs the current guile version, which is 2.2.2 or higher). This is mentioned in the [Meep Discuss] cited above, and fully explored in Issue 64 by John Weiner (also in John Weiner's installation experience at https://www.mail-archive.com/meep-discuss@ab-initio.mit.edu/msg05811.html ). 
+Once these are installed, we can move onto the Guile installation. The reason Guile should not be installed from Homebrew is because some programs that meep uses are only compatible with Guile version 2.0.11 and lower (Homebrew installs the current guile version, which is 2.2.2 or higher). This is mentioned in the [Meep-discuss] cited above, and fully explored in Issue 64 by John Weiner (also in John Weiner's installation experience at https://www.mail-archive.com/meep-discuss@ab-initio.mit.edu/msg05811.html ). 
 
 (More to come)
 
