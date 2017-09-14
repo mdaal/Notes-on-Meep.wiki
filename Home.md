@@ -1,6 +1,6 @@
 Welcome to the Notes-on-Meep wiki!
 
-Here are some notes on installation
+Here are some notes on installation (For macOS Sierra)
 
 In my experience of installing meep-1.3 on macOS Sierra, I have followed the instructions from multiple different sources. Mainly:
 
@@ -33,13 +33,18 @@ Packages will need to be installed to build meep. DO NOT INSTALL GUILE FROM  BRE
 
 Other packages to install (or make sure are installed) as listed by [Meep-discuss] cited above are:
 
-  `  brew install libunistring`
-    `brew install pkg-config`
-    `brew install libffi`
-    `brew install bdw-gc`
-    `brew install readline`
+    brew install libunistring
+    brew install pkg-config
+    brew install libffi
+    brew install bdw-gc
+    brew install readline
 
 Once these are installed, we can move onto the Guile installation. The reason Guile should not be installed from Homebrew is because some programs that meep uses are only compatible with Guile version 2.0.11 and lower (Homebrew installs the current guile version, which is 2.2.2 or higher). This is mentioned in the [Meep-discuss] cited above, and fully explored in Issue 64 by John Weiner (also in John Weiner's installation experience at https://www.mail-archive.com/meep-discuss@ab-initio.mit.edu/msg05811.html ). 
+
+Essentially, you will want to download the tarball for guile-2.0.11 from https://ftp.gnu.org/gnu/guile/ (mac specific tarball: guile-2.0.11.tar.gz). Expand it and place the file in a folder where you can find it (perhaps create a new folder to put all relevant files in, including meep itself). Now in terminal, you will want to cd into the guile depository and, as provided by John Weiner, execute:
+
+
+
 
 (More to come)
 
