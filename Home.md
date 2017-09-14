@@ -2,7 +2,7 @@ Welcome to the Notes-on-Meep wiki!
 
 Here are some notes on installation
 
-In my experience of installing meep on macOS Sierra, I have followed the instructions from multiple different sources. Mainly:
+In my experience of installing meep-1.3 on macOS Sierra, I have followed the instructions from multiple different sources. Mainly:
 
 DarkAlexWang's blog (http://darkalexwang.github.io/), 
 
@@ -10,13 +10,39 @@ DarkAlexWang's blog (http://darkalexwang.github.io/),
 
 stevengj's meep repository issues section (mainly issue #64, https://github.com/stevengj/meep/issues/64)
 
-With these three main sources and some help, I, a novice in coding and computer related topics, was able to install meep (with abundant time albeit). Hopefully this guide will help others to streamline the process and make things a little easier. 
+With these three main sources and some help, I, a novice in coding and computer related topics, was able to install meep-1.3 (with abundant time albeit). Hopefully this guide will help others to streamline the process and make things a little easier. 
 
 I began by using DarkAlexWang's blog, since it has the code beautifully set up and ready to be copy and pasted (if you so choose). Start by opening up terminal and installing Xcode using:
 
-xcode-select --install 
+    xcode-select --install 
 
-Once it is installed, Homebrew will need to be installed
+Once it is installed, Homebrew will need to be installed using:
+
+    /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    brew doctor
+    brew update
+
+Packages will need to be installed to build meep. DO NOT INSTALL GUILE FROM  BREW. This is the only thing that needs to be done differently (more on it after), but the others are fine.
+
+    brew install --with-mpi homebrew/science/hdf5
+    brew install homebrew/science/openblas fftw h5utils
+    brew install pkg-config
+    brew install swig
+    brew install automake
+    brew install autoconf
+
+Other packages to install (or make sure are installed) as listed by [Meep discussions] cited above are:
+
+    brew install libunistring
+    brew install pkg-config
+    brew install libffi
+    brew install bdw-gc
+    brew install readline
+
+Once these are installed, we can move onto the Guile installation. The reason Guile should not be installed from Homebrew is because some programs that meep uses are only compatible with Guile version 2.0.11 and lower (Homebrew installs the current guile version, which is 2.2.2 or higher). This is mentioned in the [Meep Discuss] cited above, and fully explored in Issue 64 by John Weiner (also in John Weiner's installation experience at https://www.mail-archive.com/meep-discuss@ab-initio.mit.edu/msg05811.html ). 
+
+(More to come)
+
 
 
  
