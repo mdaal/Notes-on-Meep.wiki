@@ -4,7 +4,7 @@ Here are some notes on installation
 
 In my experience of installing meep-1.3 on macOS Sierra, I have followed the instructions from multiple different sources. Mainly:
 
-DarkAlexWang's blog (http://darkalexwang.github.io/), 
+DarkAlexWang's blog ([DarkAlexWang](http://darkalexwang.github.io/)), 
 
 [Meep-discuss] Installation instructions for MacOS Sierra (https://www.mail-archive.com/meep-discuss@ab-initio.mit.edu/msg05719.html),
 
