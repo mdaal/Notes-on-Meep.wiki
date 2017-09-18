@@ -43,7 +43,13 @@ Once these are installed, we can move onto the Guile installation. The reason Gu
 
 Essentially, you will want to download the tarball for guile-2.0.11 from https://ftp.gnu.org/gnu/guile/ (mac specific tarball: guile-2.0.11.tar.gz). Expand it and place the file in a folder where you can find it (perhaps create a new folder to put all relevant files in, including meep itself). Now in terminal, you will want to cd into the guile depository and, as provided by John Weiner, execute:
 
+    ./configure LIBFFI_CFLAGS="-I/usr/local/opt/libffi/include -I/usr/local/Cellar/libffi/3.2.1/lib/libffi-
+    3.2.1/include" LIBFFI_LIBS="-L/usr/local/opt/libffi/lib -lffi" LDFLAGS="-L/usr/local/opt/gettext/lib -
+    L/usr/local/lib -L/usr/local/opt/readline/lib -L/usr/local/Cellar/gettext/0.19.8.1/lib" CPPFLAGS="-
+    I/usr/local/opt/gettext/include -I/usr/local/include -I/usr/local/opt/readline/include -
+    I/usr/local/Cellar/gettext/0.19.8.1/include"
 
+This will configure the guile script with appropriate CFLAGS and LDFLAGS (worked for me at least), and it should run to completion. Once it is configured, and the Makefile made, you will want to change the file named stime.c. The file that comes with guile 2.0.11 will not work, and to fix this, you will have to download a later version of guile (preferably the latest one), and then replace the stime.c from 2.0.11 with that of the later version. This, along with the above configure script should allow guile 2.0.11 to 'make' and 'sudo make install' properly. 
 
 
 (More to come)
