@@ -49,7 +49,13 @@ Essentially, you will want to download the tarball for guile-2.0.11 from https:/
     I/usr/local/opt/gettext/include -I/usr/local/include -I/usr/local/opt/readline/include -
     I/usr/local/Cellar/gettext/0.19.8.1/include"
 
-This will configure the guile script with appropriate CFLAGS and LDFLAGS (worked for me at least), and it should run to completion. Once it is configured, and the Makefile made, you will want to change the file named stime.c. The file that comes with guile 2.0.11 will not work, and to fix this, you will have to download a later version of guile (preferably the latest one), and then replace the stime.c from 2.0.11 with that of the later version. This, along with the above configure script should allow guile 2.0.11 to 'make' and 'sudo make install' properly. 
+This will configure the guile script with appropriate CFLAGS and LDFLAGS (worked for me at least), and it should run to completion. Once it is configured, and the Makefile made, you will want to change the file named stime.c. The file that comes with guile 2.0.11 will not work, and to fix this, you will have to download a later version of guile (preferably the latest one), and then replace the stime.c from 2.0.11 with that of the later version. This, along with the above configure script, should allow guile 2.0.11 to 'make' and 'sudo make install' properly.
+
+Once Guile 2.0.11 is functional, you will want to download, configure, make, and install the following programs:
+
+* libpng 1.4.20 (I've tried with different version, but as specified in the [Meep discuss] mentioned above, 1.4.20 was the only libpng tarball that meep installed on. Libpng 1.4.20 can be found at: [Page is currently down, will post the link once it is back up]).
+
+* h5utils (
 
 
 (More to come)
