@@ -53,9 +53,21 @@ This will configure the guile script with appropriate CFLAGS and LDFLAGS (worked
 
 Once Guile 2.0.11 is functional, you will want to download, configure, make, and install the following programs:
 
-* libpng 1.4.20 (I've tried with different version, but as specified in the [Meep discuss] mentioned above, 1.4.20 was the only libpng tarball that meep installed on. Libpng 1.4.20 can be found at: [Page is currently down, will post the link once it is back up]).
+* libpng 1.4.20 (I've tried with different version, but as specified in the [Meep discuss] mentioned above, 1.4.20 was the only libpng tarball that meep installed on. Libpng 1.4.20 can be found at: https://sourceforge.net/projects/libpng/files/libpng14/older-releases/1.4.20beta/).
 
-* h5utils (
+* h5utils (Download latest tarball (.gz file) from https://github.com/stevengj/h5utils/blob/master/README.md [make sure it is the latest version])
+
+* harminv (Download is made convenient in the meep installation instructions on DarkAlexWang's blog [make sure it is the latest version]) 
+
+* libctl (Download is made convenient in the meep installation instructions on DarkAlexWang's blog [make sure it is the latest version])
+
+* mpb (Download tarball from https://mpb.readthedocs.io/en/latest/Download/ [make sure it is the latest version])
+
+Once all tarballs are downloaded, unpacked, and kept together in a your specific folder, you will use terminal and first set your CPPFLAGS and LDFLAGS to:
+
+
+
+
 
 
 (More to come)
