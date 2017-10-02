@@ -93,7 +93,9 @@ Download the tarball, unpack it, place the meep folder somewhere you can find it
 
     ./configure --with-mpi --enable-maintainer-mode --enable-shared --prefix=/usr/local
 
-This should go to completion (with the same configure warnings as previously installed programs), and once it does, you can 'make' meep. This should also go to completion (however, the same MakeFile error process as before will have to be performed). Upon performing 'make check' there will be about 19 tests to check. The test "symmetry" did not pass for me, but it did not matter (for installation at least, could cause complications while actually using the program). Once 
+This should go to completion (with the same configure warnings as previously installed programs), and once it does, you can 'make' meep. This should also go to completion (however, the same MakeFile error process as before will have to be performed). Upon performing 'make check' there will be about 19 tests to check. The test "symmetry" did not pass for me, but it did not matter (for installation at least, it could cause complications while actually using the program). Lastly, you will use 'sudo make install'. Hopefully it should go to completion, and meep is on your computer! 
+
+Again, this was my experience for installing meep, and problems other than those I faced might pop up. In total, it took me about 3 weeks to navigate the internet for instructions and to troubleshoot, but it was well worth it. Hopefully this guide can help someone to streamline the process and make meep installation easier than it currently is.  
    
 
 
@@ -103,7 +105,6 @@ This should go to completion (with the same configure warnings as previously ins
 
 
 
-(More to come)
 
 
 
