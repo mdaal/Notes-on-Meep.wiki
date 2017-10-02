@@ -49,11 +49,22 @@ Essentially, you will want to download the tarball for guile-2.0.11 from https:/
     I/usr/local/opt/gettext/include -I/usr/local/include -I/usr/local/opt/readline/include -
     I/usr/local/Cellar/gettext/0.19.8.1/include"
 
-This will configure the guile script with appropriate CFLAGS and LDFLAGS (worked for me at least), and it should run to completion. Once it is configured, and the Makefile made, you will want to change the file named stime.c. The file that comes with guile 2.0.11 will not work, and to fix this, you will have to download a later version of guile (preferably the latest one), and then replace the stime.c from 2.0.11 with that of the later version. This, along with the above configure script, should allow guile 2.0.11 to 'make' and 'sudo make install' properly.
+This will configure the guile script with appropriate CPPFLAGS and LDFLAGS (worked for me at least), and it should run to completion. Once it is configured, and the Makefile made, you will want to change the file named stime.c. The file that comes with guile 2.0.11 will not work, and to fix this, you will have to download a later version of guile (preferably the latest one), and then replace the stime.c from 2.0.11 with that of the later version. This, along with the above configure script, should allow guile 2.0.11 to 'make' and 'sudo make install' properly ('make check' can be used after 'make' to be sure Guile, or any program, has been made properly).
 
-Once Guile 2.0.11 is functional, you will want to download, configure, make, and install the following programs:
+Once Guile 2.0.11 is functional, I changed the CPPFLAGS and LDFLAGS using:
 
-* libpng 1.4.20 (I've tried with different version, but as specified in the [Meep discuss] mentioned above, 1.4.20 was the only libpng tarball that meep installed on. Libpng 1.4.20 can be found at: https://sourceforge.net/projects/libpng/files/libpng14/older-releases/1.4.20beta/).
+    export CPPFLAGS="-I/usr/local/opt/openblas/include -I/usr/local/opt/fftw/include -I/usr/local/opt/hdf5/include"
+
+    export LDFLAGS="-L/usr/local/opt/openblas/lib -L/usr/local/opt/fftw/lib -L/usr/local/opt/hdf5/lib"
+
+This change in CPPFLAGS and LDFLAGS was provided by the [Meep discuss] mentioned at the top, and ultimately worked for me, despite receiving the following warning while configuring the subsequent programs:
+
+configure: WARNING: cache variable ac_cv_env_CPPFLAGS_value contains a newline
+configure: WARNING: cache variable ac_cv_env_LDFLAGS_value contains a newline
+
+Once the CPPFLAGS and LDFLAGS are set, download the following prgrams:
+
+* libpng 1.4.20 (I've tried with different versions, but as specified in the [Meep discuss] mentioned above, 1.4.20 was the only libpng tarball that meep successfully installed on. Libpng 1.4.20 can be found at: https://sourceforge.net/projects/libpng/files/libpng14/older-releases/1.4.20beta/).
 
 * h5utils (Download latest tarball (.gz file) from https://github.com/stevengj/h5utils/blob/master/README.md [make sure it is the latest version])
 
@@ -63,7 +74,20 @@ Once Guile 2.0.11 is functional, you will want to download, configure, make, and
 
 * mpb (Download tarball from https://mpb.readthedocs.io/en/latest/Download/ [make sure it is the latest version])
 
-Once all tarballs are downloaded, unpacked, and kept together in a your specific folder, you will use terminal and first set your CPPFLAGS and LDFLAGS to:
+Once all tarballs are downloaded, unpacked, and kept together in your specific folder, you will use terminal and for each:
+
+    make
+    make check
+    sudo make install
+
+While doing 'make' on each program, there will be errors similar to:
+
+    Makefile:458: *** missing separator.  Stop.
+
+This is due to a problem in the MakeFile of whatever you are trying to 'make', where the custom CPPFLAGS and LDFLAGS will shift down a line, becoming unreadable and obsolete. To fix the problem, open the MakeFile using an editing software (e.g. Sublime), find the specified line, and click back space to where the separated part can be identified with the proper line (there may be two or three instances to correct for every MakeFile). This may seem a little tedious, but it should work.
+
+
+
 
 
 
