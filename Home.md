@@ -74,8 +74,9 @@ Once the CPPFLAGS and LDFLAGS are set, download the following prgrams:
 
 * mpb (Download tarball from https://mpb.readthedocs.io/en/latest/Download/ [make sure it is the latest version])
 
-Once all tarballs are downloaded, unpacked, and kept together in your specific folder, you will use terminal and for each:
+Once all tarballs are downloaded, unpacked, and kept together in your specific folder, you will enter terminal, cd into one of the programs, and for each:
 
+    ./configure
     make
     make check
     sudo make install
@@ -86,6 +87,14 @@ While doing 'make' on each program, there will be errors similar to:
 
 This is due to a problem in the MakeFile of whatever you are trying to 'make', where the custom CPPFLAGS and LDFLAGS will shift down a line, becoming unreadable and obsolete. To fix the problem, open the MakeFile using an editing software (e.g. Sublime), find the specified line, and click back space to where the separated part can be identified with the proper line (there may be two or three instances to correct for every MakeFile). This may seem a little tedious, but it should work.
 
+Once all the previous programs are installed, it is time to install meep itself. There are a couple places to get meep. First is to clone it from GitHub at https://github.com/stevengj/meep, and the second is to download it directly from the ab-initio meep site at http://ab-initio.mit.edu/wiki/index.php?title=Meep_download. I have tried both, and the direct download from the ab-initio website is the one that worked for me. 
+
+Download the tarball, unpack it, place the meep folder somewhere you can find it (preferably with the other programs), and then cd into meep in terminal. To configure meep, I found DarkAlexWang's instructions to be most successful (however, I changed his ./autogen.sh to ./configure):
+
+    ./configure --with-mpi --enable-maintainer-mode --enable-shared --prefix=/usr/local
+
+This should go to completion (with the same configure warnings as previously installed programs), and once it does, you can 'make' meep. This should also go to completion (however, the same MakeFile error process as before will have to be performed). Upon performing 'make check' there will be about 19 tests to check. The test "symmetry" did not pass for me, but it did not matter (for installation at least, could cause complications while actually using the program). Once 
+   
 
 
 
