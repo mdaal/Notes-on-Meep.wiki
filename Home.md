@@ -2,7 +2,7 @@ Welcome to the Notes-on-Meep wiki!
 
 Here are some notes on installation (For macOS Sierra)
 
-In my experience of installing meep-1.3 on macOS Sierra, I have followed the instructions from multiple different sources. Mainly:
+In my experience of installing meep-1.3 (steps should be the same for meep-1.4.2, the latest version) on macOS Sierra, I have followed the instructions from multiple different sources. Mainly:
 
 DarkAlexWang's blog ([DarkAlexWang](http://darkalexwang.github.io/)), 
 
@@ -88,6 +88,8 @@ While doing 'make' on each program, there will be errors similar to:
 This is due to a problem in the MakeFile of whatever you are trying to 'make', where the custom CPPFLAGS and LDFLAGS will shift down a line, becoming unreadable and obsolete. To fix the problem, open the MakeFile using an editing software (e.g. Sublime), find the specified line, and click back space to where the separated part can be identified with the proper line (there may be two or three instances to correct for every MakeFile). This may seem a little tedious, but it should work.
 
 Once all the previous programs are installed, it is time to install meep itself. There are a couple places to get meep. First is to clone it from GitHub at https://github.com/stevengj/meep, and the second is to download it directly from the ab-initio meep site at http://ab-initio.mit.edu/wiki/index.php?title=Meep_download. I have tried both, and the direct download from the ab-initio website is the one that worked for me. 
+
+*Upon the release of the latest version of meep (1.4.2), downloading from Stevengj's page (https://github.com/stevengj/meep/releases) (unfinished)
 
 Download the tarball, unpack it, place the meep folder somewhere you can find it (preferably with the other programs), and then cd into meep in terminal. To configure meep, I found DarkAlexWang's instructions to be most successful (however, I changed his ./autogen.sh to ./configure):
 
